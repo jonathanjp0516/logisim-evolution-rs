@@ -1,1 +1,4 @@
 /target
+__pycache__/
+# the repository ignores gen*
+!/tools/compare/gen*.py
