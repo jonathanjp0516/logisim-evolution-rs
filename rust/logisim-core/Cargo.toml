@@ -1,0 +1,21 @@
+[package]
+name = "logisim-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Headless simulation core for Logisim-evolution .circ projects"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "logisim-core"
+path = "src/main.rs"
+
+[dependencies]
+roxmltree = "0.20"
+
+[profile.release]
+debug = 1
+lto = true
+codegen-units = 1
+panic = "abort"

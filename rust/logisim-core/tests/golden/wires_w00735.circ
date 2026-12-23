@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="4.0.0" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#Memory" name="4"/>
+  <lib desc="#I/O" name="5"/>
+  <lib desc="#Base" name="6"/>
+  <main name="main"/>
+  <circuit name="main">
+    <wire from="(280,240)" to="(220,240)"/>
+    <comp lib="0" loc="(180,250)" name="Pin">
+      <a name="type" val="input"/>
+      <a name="label" val="i1"/>
+      <a name="width" val="1"/>
+      <a name="facing" val="north"/>
+      <a name="behavior" val="tristate"/>
+    </comp>
+    <wire from="(120,260)" to="(120,280)"/>
+    <wire from="(280,260)" to="(270,260)"/>
+    <wire from="(260,210)" to="(260,280)"/>
+    <comp lib="1" loc="(150,170)" name="AND Gate">
+      <a name="facing" val="east"/>
+      <a name="width" val="1"/>
+      <a name="size" val="50"/>
+      <a name="inputs" val="9"/>
+    </comp>
+    <wire from="(170,160)" to="(200,160)"/>
+    <wire from="(260,140)" to="(280,140)"/>
+    <comp lib="0" loc="(150,100)" name="Tunnel">
+      <a name="label" val=" t"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(230,120)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="label" val="o1"/>
+      <a name="width" val="1"/>
+      <a name="facing" val="south"/>
+    </comp>
+    <comp lib="0" loc="(250,110)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="label" val="o0"/>
+      <a name="width" val="1"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <wire from="(130,200)" to="(130,280)"/>
+    <comp lib="0" loc="(130,110)" name="Pin">
+      <a name="type" val="input"/>
+      <a name="label" val="i2"/>
+      <a name="width" val="1"/>
+      <a name="facing" val="north"/>
+    </comp>
+    <wire from="(180,260)" to="(220,260)"/>
+    <comp lib="0" loc="(160,140)" name="Splitter">
+      <a name="facing" val="east"/>
+      <a name="incoming" val="1"/>
+      <a name="fanout" val="2"/>
+      <a name="spacing" val="1"/>
+      <a name="appear" val="right"/>
+    </comp>
+    <comp lib="0" loc="(100,140)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="width" val="1"/>
+      <a name="value" val="0x1"/>
+    </comp>
+    <wire from="(110,240)" to="(110,280)"/>
+    <comp lib="0" loc="(220,200)" name="Pin">
+      <a name="type" val="input"/>
+      <a name="label" val="i0"/>
+      <a name="width" val="1"/>
+      <a name="facing" val="south"/>
+    </comp>
+    <wire from="(130,260)" to="(220,260)"/>
+  </circuit>
+</project>
