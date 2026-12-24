@@ -6,9 +6,10 @@
 # CLASSPATH  the Java version, e.g. the jar made by `./gradlew shadowJar`
 # OUTDIR     a new directory for the circuits and both outputs
 # KIND       comb (truth tables), seq (clocked circuits), wires (tangled wires)
+#            ttl (each TTL chip in turn, some with other chips)
 #            or ports (positions of all component ports; FIRST_SEED is ignored)
 set -e
-[ $# -eq 5 ] || { sed -n '2,11s/^# \?//p' "$0"; exit 2; }
+[ $# -eq 5 ] || { sed -n '2,12s/^# \?//p' "$0"; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 cp=$1; mkdir "$2"; out=$(cd "$2" && pwd); kind=$3; lo=$4; hi=$5
 (cd "$here/../.." && cargo build --release --quiet)
@@ -17,6 +18,7 @@ case $kind in
   comb) python3 "$here/gensim.py" "$out" c "$lo" "$hi"; format=table,binary ;;
   seq) python3 "$here/gensim.py" "$out" s "$lo" "$hi"; format=table ;;
   wires) python3 "$here/gensoup.py" "$out" w "$lo" "$hi"; format=table,binary ;;
+  ttl) python3 "$here/genttl.py" "$out" "$lo" "$hi"; format=table ;;
   ports) python3 "$here/genports.py" "$out" "$hi"; format=ports ;;
   *) echo "unknown kind $kind" >&2; exit 2 ;;
 esac

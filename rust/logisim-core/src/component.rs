@@ -3,6 +3,7 @@
 
 use crate::circ::{Attrs, Project, RawComp, Version};
 use crate::geom::{loc, Facing, Loc};
+use crate::ttl::{self, Chip};
 use crate::value::Value;
 use std::rc::Rc;
 
@@ -281,6 +282,11 @@ pub enum Kind {
     },
     Ram(Rc<RamCfg>),
     Rom(Rc<RomCfg>),
+    /// `power`: has supply pins and only works with proper levels on them.
+    Ttl {
+        chip: &'static Chip,
+        power: bool,
+    },
 }
 
 #[derive(Clone, Debug)]
@@ -378,6 +384,43 @@ fn at(dir: Dir, l: Loc, width: u32) -> Port {
 }
 
 type Built = (Kind, Vec<Port>);
+
+/// A chip with two rows of pins.
+fn dip(a: &Get, chip: &'static Chip) -> Built {
+    let power = a.flag("VccGndPorts", false);
+    let facing = a.facing(Facing::East);
+    let half = chip.pins as i32 / 2;
+    let place = |pin: u8| {
+        let k = pin as i32 - 1;
+        // For a chip that faces east: along the row, and across.
+        let (x, y) = if k < half { (k * 20 + 10, chip.height - 30) } else { ((2 * half - k) * 20 - 10, -30) };
+        match facing {
+            Facing::East => (x, y),
+            Facing::West => (-x, -y),
+            Facing::North => (y, -x),
+            Facing::South => (-y, x),
+        }
+    };
+    let mut ports = vec![];
+    for pin in (1..=chip.pins).filter(|p| *p != chip.vcc && *p != chip.gnd && !chip.unused.contains(p)) {
+        let dir = if chip.outputs.contains(&pin) {
+            Dir::Out
+        } else if chip.inouts.contains(&pin) {
+            Dir::InOut
+        } else {
+            Dir::In
+        };
+        let (x, y) = place(pin);
+        ports.push(port(dir, x, y, 1));
+    }
+    if power {
+        for pin in [chip.gnd, chip.vcc] {
+            let (x, y) = place(pin);
+            ports.push(input(x, y, 1));
+        }
+    }
+    (Kind::Ttl { chip, power }, ports)
+}
 
 /// Builds a component from its description in the file.
 pub fn build(raw: &RawComp, prj: &Project) -> Result<Component, String> {
@@ -614,6 +657,8 @@ fn builtin(name: &str, a: &Get, ver: Version, prj: &Project) -> Result<Built, St
         }
         "RAM" => ram(a, prj.holy_cross),
         "ROM" => rom(a),
+        "74123" => return Err("component '74123' is not supported: its pulses last for some real time".into()),
+        _ if ttl::find(name).is_some() => dip(a, ttl::find(name).unwrap()),
         _ => return Err(format!("component '{name}' is not supported by the Rust core yet")),
     })
 }

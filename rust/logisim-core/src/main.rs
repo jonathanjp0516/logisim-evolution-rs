@@ -6,6 +6,7 @@ mod geom;
 mod hex;
 mod netlist;
 mod sim;
+mod ttl;
 mod tty;
 mod value;
 

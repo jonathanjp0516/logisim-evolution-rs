@@ -1,6 +1,6 @@
 """Random .circ generator: comps are far apart; every port gets a labelled tunnel."""
 import random, subprocess, sys, os
-LIBS={'Wiring':0,'Gates':1,'Plexers':2,'Arithmetic':3,'Memory':4,'I/O':5,'Base':6}
+LIBS={'Wiring':0,'Gates':1,'Plexers':2,'Arithmetic':3,'Memory':4,'I/O':5,'Base':6,'TTL':7}
 F=['east','west','north','south']
 R=random
 def w(r,hi=64): return str(r.choice([1,2,3,4,5,7,8,8,12,16,31,32,33,63,64] if hi==64 else list(range(1,hi+1))))

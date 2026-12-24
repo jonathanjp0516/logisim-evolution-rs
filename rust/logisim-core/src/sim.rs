@@ -6,6 +6,7 @@
 
 use crate::component::*;
 use crate::netlist::{gate_delay, CellKind, Net, Netlist, NONE};
+use crate::ttl;
 use crate::value::{mask, Value};
 
 struct Event {
@@ -15,6 +16,9 @@ struct Event {
 
 /// Stands for "no event yet"; no real value has this width.
 const NEVER: Value = Value { error: 0, unknown: 0, value: 0, width: u8::MAX as _ };
+
+/// Stands for "some event, no matter which".
+const ANY: Value = Value { error: 1, unknown: 1, value: 1, width: u8::MAX as _ };
 
 /// Pending events, bucketed by the instant they are due.
 struct Wheel {
@@ -117,6 +121,7 @@ enum State {
         words: Vec<u64>,
         written: bool,
     },
+    Ttl(Box<ttl::Mem>),
     /// Contents loaded over those of the project file.
     Rom(Option<Vec<u64>>),
 }
@@ -155,6 +160,7 @@ impl State {
                     State::Ram { last: Value::FALSE, words: vec![0; (1 << cfg.addr_bits) + spill], written: false }
                 }
                 Kind::Rom(_) => State::Rom(None),
+                Kind::Ttl { chip, .. } => State::Ttl(Box::new(ttl::Mem::new(chip))),
                 _ => State::None,
             },
         }
@@ -928,6 +934,26 @@ impl<'a> Sim<'a> {
                 self.set(p, v, delay);
             }
             Kind::Ram(cfg) => self.eval_ram(c, p, cfg, delay),
+            Kind::Ttl { chip, power } => {
+                let end = nl.cells.get(c + 1).map_or(nl.port_net.len(), |n| n.ports as usize);
+                let mut i = [Value::default(); ttl::MAX_PORTS];
+                let i = &mut i[..end - p];
+                i.iter_mut().zip(p..).for_each(|(v, port)| *v = self.get(port));
+                let powered = !power || (i[i.len() - 2] == Value::FALSE && i[i.len() - 1] == Value::TRUE);
+                let State::Ttl(mem) = &mut self.state[c] else { unreachable!() };
+                let out = ttl::eval(chip, powered, mem, i);
+                for (port, v, delay) in out.iter() {
+                    if *power {
+                        // Without power the delay is different, so events can
+                        // overtake each other and none may be left out.
+                        let slot = nl.port_slot[p + port];
+                        if slot != NONE && self.scheduled[slot as usize] != NEVER {
+                            self.scheduled[slot as usize] = ANY;
+                        }
+                    }
+                    self.set(p + port, v, delay);
+                }
+            }
             Kind::Rom(cfg) => {
                 let addr = self.get(p);
                 for i in 0..cfg.lines {

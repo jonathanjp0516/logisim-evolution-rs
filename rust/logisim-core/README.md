@@ -28,11 +28,13 @@ pin is 1. `--tty tty` and `--tty stats` are not available yet.
   Comparator, Shifter, Bit Adder, Bit Finder
 - Memory: D/T/J-K/S-R Flip-Flop, Register, Counter, Shift Register, Random,
   RAM, ROM
+- TTL: all but the 74123, whose pulses last for some real time and so differ from
+  run to run
 - LED, Text and subcircuits, including custom appearances
 
 Everything else is refused with an error that names the component: exponentiation,
-square root and floating point, Dual RAM, TTL, SoC, BFH, TCL, HDL components, most of the
-I/O library, and external libraries.
+square root and floating point, Dual RAM, the 74123, SoC, BFH, TCL, HDL components, most
+of the I/O library, and external libraries.
 
 ## How it is checked
 
@@ -47,15 +49,24 @@ reports every difference. Results for this version:
 | Combinational, truth table | 1080 | 0 | 0 |
 | Clocked, value after every half cycle | 2500 | 0 | 0 |
 | Tangled wires and splitters | 1000 | 0 | 2 |
+| TTL chips, value after every half cycle or truth table | 6800 | 0 | 21 |
 
 75 of the clocked circuits oscillate, and stop at the same step in both
 programs. Port positions were compared for 22,028 components; 6 differ, all of
 them subcircuit boxes with two pins at the same place (see below).
 
+The TTL circuits take every chip in turn, some with supply pins, floating or
+conflicting inputs. Together they show each output of each chip at 0 and at 1.
+Port positions are the same for all 84 chips in every direction, with and
+without supply pins.
+
 Known differences:
 
 - Java orders pins that lie at exactly the same place by hash code; here they
   keep the order of the file.
+- When a 7474, 74175, 74273, 74377 or 74670 stores an input that is not
+  connected, Java throws an exception (`unrecognized value -`). This program
+  stores an unknown value and goes on.
 - On some short circuits between nets of different widths Java throws an
   exception (`mismatched widths in Value.combineLikeWidths`). This program
   carries on.

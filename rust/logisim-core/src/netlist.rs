@@ -452,6 +452,11 @@ fn analyse(comps: Vec<Component>, raw_wires: &[(Loc, Loc)], port_pin: HashMap<us
                 let n = net_of[p[0] as usize] as usize;
                 pull[n] = pull[n].combine(*v);
             }
+            // The blanking pin of a 7447 is pulled up inside the chip.
+            Kind::Ttl { chip, .. } if chip.id == 7447 => {
+                let n = net_of[p[3] as usize] as usize;
+                pull[n] = pull[n].combine(Value::TRUE);
+            }
             _ => {}
         }
     }
@@ -624,6 +629,7 @@ pub fn gate_delay(kind: &Kind) -> u32 {
         Register { .. } | Counter { .. } => 8,
         ShiftRegister { .. } | Random { .. } => 4,
         Ram(_) | Rom(_) => 10,
+        Ttl { .. } => crate::ttl::MAX_DELAY,
         _ => 1,
     }
 }
@@ -876,11 +882,11 @@ pub fn compile(prj: &Project, top: usize) -> Result<Netlist, String> {
 
     let mut sink_items = vec![];
     for (p, &(cell, d)) in port_dir.iter().enumerate() {
-        let is_ram = matches!(cells[cell as usize].kind, CellKind::Std(Kind::Ram(_)));
+        let is_pin = !matches!(cells[cell as usize].kind, CellKind::Std(Kind::Ram(_) | Kind::Ttl { .. }));
         match d {
             Dir::Out => {}
             // Pins watch their own net unconditionally.
-            Dir::InOut if is_ram => sink_items.push((port_net[p], Sink { cell, unless_drives: port_slot[p] })),
+            Dir::InOut if !is_pin => sink_items.push((port_net[p], Sink { cell, unless_drives: port_slot[p] })),
             _ => sink_items.push((port_net[p], Sink { cell, unless_drives: NONE })),
         }
     }
