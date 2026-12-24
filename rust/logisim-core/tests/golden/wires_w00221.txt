@@ -1,0 +1,5 @@
+--tty table,binary
+i0 o0 o1
+ 0  U  U
+ 1  U  U
+exit 0

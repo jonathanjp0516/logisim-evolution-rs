@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="4.0.0" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#Memory" name="4"/>
+  <lib desc="#I/O" name="5"/>
+  <lib desc="#Base" name="6"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(1000,1000)" name="Clock">
+    </comp>
+    <comp lib="0" loc="(1000,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(1400,1000)" name="Counter">
+      <a name="width" val="24"/>
+      <a name="max" val="0xc8"/>
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(1380,1020)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(1400,1010)" name="Tunnel">
+      <a name="label" val="hlt"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(1400,1000)" name="Tunnel">
+      <a name="label" val="cycle"/>
+      <a name="width" val="24"/>
+    </comp>
+    <comp lib="0" loc="(1800,1000)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="width" val="1"/>
+      <a name="label" val="halt"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(1800,1000)" name="Tunnel">
+      <a name="label" val="hlt"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(2200,1000)" name="Random">
+      <a name="width" val="8"/>
+      <a name="seed" val="1"/>
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(2240,1020)" name="Tunnel">
+      <a name="label" val="u0_r"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(2210,1040)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2600,1000)" name="Splitter">
+      <a name="incoming" val="8"/>
+      <a name="fanout" val="8"/>
+      <a name="appear" val="left"/>
+    </comp>
+    <comp lib="0" loc="(2600,1000)" name="Tunnel">
+      <a name="label" val="u0_r"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(2620,920)" name="Tunnel">
+      <a name="label" val="u0_r0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2620,930)" name="Tunnel">
+      <a name="label" val="u0_r1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2620,940)" name="Tunnel">
+      <a name="label" val="u0_r2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2620,950)" name="Tunnel">
+      <a name="label" val="u0_r3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2620,960)" name="Tunnel">
+      <a name="label" val="u0_r4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2620,970)" name="Tunnel">
+      <a name="label" val="u0_r5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2620,980)" name="Tunnel">
+      <a name="label" val="u0_r6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2620,990)" name="Tunnel">
+      <a name="label" val="u0_r7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3000,1000)" name="Ground">
+    </comp>
+    <comp lib="0" loc="(3000,1000)" name="Tunnel">
+      <a name="label" val="u0_c0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp loc="(3400,1000)" name="fa">
+    </comp>
+    <comp lib="0" loc="(3370,1000)" name="Tunnel">
+      <a name="label" val="u0_q0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3370,1010)" name="Tunnel">
+      <a name="label" val="u0_r0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3370,1020)" name="Tunnel">
+      <a name="label" val="u0_c0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3400,1000)" name="Tunnel">
+      <a name="label" val="u0_s0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3400,1010)" name="Tunnel">
+      <a name="label" val="u0_c1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(3800,1000)" name="D Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(3760,1020)" name="Tunnel">
+      <a name="label" val="u0_s0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3760,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3800,1000)" name="Tunnel">
+      <a name="label" val="u0_q0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp loc="(4200,1000)" name="fa">
+    </comp>
+    <comp lib="0" loc="(4170,1000)" name="Tunnel">
+      <a name="label" val="u0_q1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4170,1010)" name="Tunnel">
+      <a name="label" val="u0_r1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4170,1020)" name="Tunnel">
+      <a name="label" val="u0_c1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4200,1000)" name="Tunnel">
+      <a name="label" val="u0_s1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4200,1010)" name="Tunnel">
+      <a name="label" val="u0_c2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(4600,1000)" name="D Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(4560,1020)" name="Tunnel">
+      <a name="label" val="u0_s1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4560,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4600,1000)" name="Tunnel">
+      <a name="label" val="u0_q1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp loc="(5000,1000)" name="fa">
+    </comp>
+    <comp lib="0" loc="(4970,1000)" name="Tunnel">
+      <a name="label" val="u0_q2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4970,1010)" name="Tunnel">
+      <a name="label" val="u0_r2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4970,1020)" name="Tunnel">
+      <a name="label" val="u0_c2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(5000,1000)" name="Tunnel">
+      <a name="label" val="u0_s2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(5000,1010)" name="Tunnel">
+      <a name="label" val="u0_c3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(5400,1000)" name="D Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(5360,1020)" name="Tunnel">
+      <a name="label" val="u0_s2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(5360,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(5400,1000)" name="Tunnel">
+      <a name="label" val="u0_q2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp loc="(5800,1000)" name="fa">
+    </comp>
+    <comp lib="0" loc="(5770,1000)" name="Tunnel">
+      <a name="label" val="u0_q3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(5770,1010)" name="Tunnel">
+      <a name="label" val="u0_r3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(5770,1020)" name="Tunnel">
+      <a name="label" val="u0_c3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(5800,1000)" name="Tunnel">
+      <a name="label" val="u0_s3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(5800,1010)" name="Tunnel">
+      <a name="label" val="u0_c4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(6200,1000)" name="D Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(6160,1020)" name="Tunnel">
+      <a name="label" val="u0_s3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(6160,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(6200,1000)" name="Tunnel">
+      <a name="label" val="u0_q3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp loc="(6600,1000)" name="fa">
+    </comp>
+    <comp lib="0" loc="(6570,1000)" name="Tunnel">
+      <a name="label" val="u0_q4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(6570,1010)" name="Tunnel">
+      <a name="label" val="u0_r4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(6570,1020)" name="Tunnel">
+      <a name="label" val="u0_c4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(6600,1000)" name="Tunnel">
+      <a name="label" val="u0_s4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(6600,1010)" name="Tunnel">
+      <a name="label" val="u0_c5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(7000,1000)" name="D Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(6960,1020)" name="Tunnel">
+      <a name="label" val="u0_s4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(6960,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(7000,1000)" name="Tunnel">
+      <a name="label" val="u0_q4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp loc="(7400,1000)" name="fa">
+    </comp>
+    <comp lib="0" loc="(7370,1000)" name="Tunnel">
+      <a name="label" val="u0_q5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(7370,1010)" name="Tunnel">
+      <a name="label" val="u0_r5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(7370,1020)" name="Tunnel">
+      <a name="label" val="u0_c5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(7400,1000)" name="Tunnel">
+      <a name="label" val="u0_s5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(7400,1010)" name="Tunnel">
+      <a name="label" val="u0_c6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(7800,1000)" name="D Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(7760,1020)" name="Tunnel">
+      <a name="label" val="u0_s5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(7760,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(7800,1000)" name="Tunnel">
+      <a name="label" val="u0_q5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp loc="(8200,1000)" name="fa">
+    </comp>
+    <comp lib="0" loc="(8170,1000)" name="Tunnel">
+      <a name="label" val="u0_q6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(8170,1010)" name="Tunnel">
+      <a name="label" val="u0_r6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(8170,1020)" name="Tunnel">
+      <a name="label" val="u0_c6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(8200,1000)" name="Tunnel">
+      <a name="label" val="u0_s6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(8200,1010)" name="Tunnel">
+      <a name="label" val="u0_c7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(8600,1000)" name="D Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(8560,1020)" name="Tunnel">
+      <a name="label" val="u0_s6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(8560,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(8600,1000)" name="Tunnel">
+      <a name="label" val="u0_q6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp loc="(9000,1000)" name="fa">
+    </comp>
+    <comp lib="0" loc="(8970,1000)" name="Tunnel">
+      <a name="label" val="u0_q7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(8970,1010)" name="Tunnel">
+      <a name="label" val="u0_r7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(8970,1020)" name="Tunnel">
+      <a name="label" val="u0_c7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9000,1000)" name="Tunnel">
+      <a name="label" val="u0_s7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9000,1010)" name="Tunnel">
+      <a name="label" val="u0_c8"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(9400,1000)" name="D Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(9360,1020)" name="Tunnel">
+      <a name="label" val="u0_s7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9360,1000)" name="Tunnel">
+      <a name="label" val="clk"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9400,1000)" name="Tunnel">
+      <a name="label" val="u0_q7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9800,1000)" name="Splitter">
+      <a name="incoming" val="8"/>
+      <a name="fanout" val="8"/>
+      <a name="appear" val="left"/>
+    </comp>
+    <comp lib="0" loc="(9800,1000)" name="Tunnel">
+      <a name="label" val="u0_q"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(9820,920)" name="Tunnel">
+      <a name="label" val="u0_q0"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9820,930)" name="Tunnel">
+      <a name="label" val="u0_q1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9820,940)" name="Tunnel">
+      <a name="label" val="u0_q2"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9820,950)" name="Tunnel">
+      <a name="label" val="u0_q3"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9820,960)" name="Tunnel">
+      <a name="label" val="u0_q4"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9820,970)" name="Tunnel">
+      <a name="label" val="u0_q5"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9820,980)" name="Tunnel">
+      <a name="label" val="u0_q6"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(9820,990)" name="Tunnel">
+      <a name="label" val="u0_q7"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(10200,1000)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="width" val="8"/>
+      <a name="label" val="u0_q"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(10200,1000)" name="Tunnel">
+      <a name="label" val="u0_q"/>
+      <a name="width" val="8"/>
+    </comp>
+  </circuit>
+  <circuit name="fa">
+    <a name="appearance" val="classic"/>
+    <comp lib="0" loc="(1000,1000)" name="Pin">
+      <a name="type" val="input"/>
+      <a name="width" val="1"/>
+      <a name="label" val="a"/>
+      <a name="facing" val="east"/>
+    </comp>
+    <comp lib="0" loc="(1000,1000)" name="Tunnel">
+      <a name="label" val="a"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(1400,1000)" name="Pin">
+      <a name="type" val="input"/>
+      <a name="width" val="1"/>
+      <a name="label" val="b"/>
+      <a name="facing" val="east"/>
+    </comp>
+    <comp lib="0" loc="(1400,1000)" name="Tunnel">
+      <a name="label" val="b"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(1800,1000)" name="Pin">
+      <a name="type" val="input"/>
+      <a name="width" val="1"/>
+      <a name="label" val="c"/>
+      <a name="facing" val="east"/>
+    </comp>
+    <comp lib="0" loc="(1800,1000)" name="Tunnel">
+      <a name="label" val="c"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="1" loc="(2200,1000)" name="XOR Gate">
+      <a name="size" val="30"/>
+      <a name="width" val="1"/>
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(2200,1000)" name="Tunnel">
+      <a name="label" val="t"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2160,990)" name="Tunnel">
+      <a name="label" val="a"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2160,1010)" name="Tunnel">
+      <a name="label" val="b"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="1" loc="(2600,1000)" name="XOR Gate">
+      <a name="size" val="30"/>
+      <a name="width" val="1"/>
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(2600,1000)" name="Tunnel">
+      <a name="label" val="s"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2560,990)" name="Tunnel">
+      <a name="label" val="t"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2560,1010)" name="Tunnel">
+      <a name="label" val="c"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="1" loc="(3000,1000)" name="AND Gate">
+      <a name="size" val="30"/>
+      <a name="width" val="1"/>
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(3000,1000)" name="Tunnel">
+      <a name="label" val="u"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2970,990)" name="Tunnel">
+      <a name="label" val="a"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(2970,1010)" name="Tunnel">
+      <a name="label" val="b"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="1" loc="(3400,1000)" name="AND Gate">
+      <a name="size" val="30"/>
+      <a name="width" val="1"/>
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(3400,1000)" name="Tunnel">
+      <a name="label" val="v"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3370,990)" name="Tunnel">
+      <a name="label" val="t"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3370,1010)" name="Tunnel">
+      <a name="label" val="c"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="1" loc="(3800,1000)" name="OR Gate">
+      <a name="size" val="30"/>
+      <a name="width" val="1"/>
+      <a name="inputs" val="2"/>
+    </comp>
+    <comp lib="0" loc="(3800,1000)" name="Tunnel">
+      <a name="label" val="d"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3770,990)" name="Tunnel">
+      <a name="label" val="u"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(3770,1010)" name="Tunnel">
+      <a name="label" val="v"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4200,1000)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="width" val="1"/>
+      <a name="label" val="s"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(4200,1000)" name="Tunnel">
+      <a name="label" val="s"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(4600,1000)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="width" val="1"/>
+      <a name="label" val="d"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(4600,1000)" name="Tunnel">
+      <a name="label" val="d"/>
+      <a name="width" val="1"/>
+    </comp>
+  </circuit>
+</project>
